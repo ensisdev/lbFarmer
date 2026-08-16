@@ -1,0 +1,56 @@
+name: lbFarmer
+version: 1.0.0
+main: com.lbfarmer.LbFarmerPlugin
+api-version: '1.21'
+author: EnesCeylan
+folia-supported: true
+
+depend:
+  - Vault
+
+softdepend:
+  - WorldGuard
+  - Towny
+  - GriefPrevention
+  - SuperiorSkyblock2
+  - BentoBox
+  - ASkyBlock
+  - ASkyblock
+  - IridiumSkyblock
+  - IridiumSkyBlock
+  - PlaceholderAPI
+  - DecentHolograms
+  - ItemsAdder
+  - Oraxen
+
+commands:
+  lbfarmer:
+    description: Main lbFarmer command.
+    usage: /<command> [subcommand]
+    aliases:
+      - lbf
+      - farmer
+    permission: lbfarmer.use
+
+permissions:
+  lbfarmer.use:
+    description: Allows use of the base lbFarmer command.
+    default: true
+  lbfarmer.admin:
+    description: Grants access to all administrative features.
+    default: op
+    children:
+      lbfarmer.use: true
+      lbfarmer.reload: true
+  lbfarmer.reload:
+    description: Allows reloading the plugin configuration.
+    default: op
+  lbfarmer.module.autosell:
+    description: Allows enabling the AutoSell module.
+    default: true
+  lbfarmer.module.autoharvest:
+    description: Allows enabling the AutoHarvest module.
+    default: true
+  lbfarmer.module.spawnerkiller:
+    description: Allows enabling the SpawnerKiller module.
+    default: true

@@ -1,0 +1,10 @@
+general:
+  no-permission: '<red>Bu işlem için izniniz yok.</red>'
+  reloaded: '<green>Yapılandırma yenilendi.</green>'
+farmer:
+  full: '<yellow>Çiftçi deposu dolu.</yellow>'
+  created: '<green>Çiftçi başarıyla oluşturuldu.</green>'
+gui:
+  access-revoked: '<red>Bu çiftçiye artık erişemiyorsunuz.</red>'
+  owner-only: '<red>Bu işlemi yalnızca sahip yapabilir.</red>'
+  region-required: '<red>Sahip olduğunuz veya yetkili olduğunuz bir bölgede durmalısınız.</red>'

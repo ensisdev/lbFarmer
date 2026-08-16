@@ -1,0 +1,10 @@
+general:
+  no-permission: '<red>You do not have permission.</red>'
+  reloaded: '<green>Configuration reloaded.</green>'
+farmer:
+  full: '<yellow>Your farmer storage is full.</yellow>'
+  created: '<green>Farmer created successfully.</green>'
+gui:
+  access-revoked: '<red>You can no longer access this farmer.</red>'
+  owner-only: '<red>Only the owner can perform that action.</red>'
+  region-required: '<red>You must stand in a region you own or are trusted in.</red>'

@@ -1,0 +1,30 @@
+title: '<purple>Members ({page}/{pages})</purple>'
+rows: 6
+layout:
+  - '#########'
+  - '#       #'
+  - '#       #'
+  - '#       #'
+  - '#       #'
+  - '#P#B#X#N#'
+items:
+  '#':
+    material: GRAY_STAINED_GLASS_PANE
+    name: ' '
+    action: none
+  'P':
+    material: SPECTRAL_ARROW
+    name: '<yellow>Previous page</yellow>'
+    action: prev
+  'N':
+    material: ARROW
+    name: '<yellow>Next page</yellow>'
+    action: next
+  'B':
+    material: BARRIER
+    name: '<red>Back</red>'
+    action: back
+  'X':
+    material: BARRIER
+    name: '<red>Close</red>'
+    action: close

@@ -1,0 +1,48 @@
+language: en
+debug: false
+autosave-interval-seconds: 300
+command-cooldown-seconds: 2
+
+data:
+  storage-type: yaml
+  mysql:
+    host: localhost
+    port: 3306
+    database: lbfarmer
+    username: root
+    password: ''
+
+farmer:
+  purchase-price: 1000.0
+  collect-radius: 5
+  tick-interval-ticks: 20
+
+limits:
+  player: 3
+  region: 1
+
+worlds:
+  enabled: []
+  disabled: []
+
+hooks:
+  auto-detect: true
+  # Region provider: auto, worldguard, towny, or griefprevention.
+  provider: auto
+
+economy:
+  # When enabled, a fraction of every sale is paid to the tax account.
+  tax-enabled: false
+  tax-account: ''
+
+notifications:
+  chat: true
+  actionbar: true
+  title: true
+  sound: true
+  particle: true
+  bossbar: false
+
+metrics:
+  bstats: true
+  bstats-service-id: 0

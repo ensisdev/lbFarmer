@@ -1,0 +1,48 @@
+title: '<gradient:#b75cff:#7040ff>Farmer - {owner}</gradient>'
+rows: 3
+layout:
+  - '#########'
+  - '#S T C M#'
+  - '#U#####X#'
+items:
+  '#':
+    material: GRAY_STAINED_GLASS_PANE
+    name: ' '
+    action: none
+  'S':
+    material: HAY_BLOCK
+    name: '<green>Status</green>'
+    lore:
+      - '<gray>Level: <white>{level}</white></gray>'
+      - '<gray>Stored: <white>{amount}/{capacity}</white></gray>'
+      - '<gray>Fullness: <white>{fullness}%</white></gray>'
+      - '<gray>Region: <white>{region}</white></gray>'
+    action: none
+  'T':
+    material: LEVER
+    name: '<yellow>Collecting: {collecting}</yellow>'
+    lore:
+      - '<gray>Click to toggle automatic collection.</gray>'
+    action: toggle
+  'C':
+    material: EMERALD
+    name: '<green>Sell storage</green>'
+    lore:
+      - '<gray>Sell all stored items now.</gray>'
+    action: sell
+  'M':
+    material: ANVIL
+    name: '<aqua>Manage</aqua>'
+    lore:
+      - '<gray>Level, upgrades and deletion.</gray>'
+    action: manage
+  'U':
+    material: PLAYER_HEAD
+    name: '<aqua>Members</aqua>'
+    lore:
+      - '<gray>View and manage trusted players.</gray>'
+    action: users
+  'X':
+    material: BARRIER
+    name: '<red>Close</red>'
+    action: close

@@ -1,0 +1,15 @@
+title: '<purple>Modules</purple>'
+rows: 3
+layout:
+  - '#########'
+  - '#       #'
+  - '####B####'
+items:
+  '#':
+    material: GRAY_STAINED_GLASS_PANE
+    name: ' '
+    action: none
+  'B':
+    material: ARROW
+    name: '<red>Back</red>'
+    action: back

@@ -1,0 +1,38 @@
+title: '<purple>Manage Farmer</purple>'
+rows: 3
+layout:
+  - '#########'
+  - '#U#T#D#B#'
+  - '####X####'
+items:
+  '#':
+    material: GRAY_STAINED_GLASS_PANE
+    name: ' '
+    action: none
+  'U':
+    material: EXPERIENCE_BOTTLE
+    name: '<green>Upgrade to level {nextLevel}</green>'
+    lore:
+      - '<gray>Current level: <white>{level}</white></gray>'
+      - '<gray>Capacity: <white>{capacity}</white></gray>'
+      - '<gray>Price: <white>{price}</white></gray>'
+      - '<gray>Tax: <white>{tax}%</white></gray>'
+    action: upgrade
+  'T':
+    material: LEVER
+    name: '<yellow>Collecting: {collecting}</yellow>'
+    action: toggle
+  'D':
+    material: TNT
+    name: '<red>Delete farmer</red>'
+    lore:
+      - '<gray>Click twice to confirm removal.</gray>'
+    action: delete
+  'B':
+    material: ARROW
+    name: '<red>Back</red>'
+    action: back
+  'X':
+    material: BARRIER
+    name: '<red>Close</red>'
+    action: close

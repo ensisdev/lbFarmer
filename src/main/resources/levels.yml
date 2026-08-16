@@ -1,0 +1,16 @@
+levels:
+  '1':
+    capacity: 1000
+    upgrade-price: 5000.0
+    permission: ''
+    tax-rate: 0.10
+  '2':
+    capacity: 5000
+    upgrade-price: 15000.0
+    permission: lbfarmer.level.2
+    tax-rate: 0.08
+  '3':
+    capacity: 25000
+    upgrade-price: 0.0
+    permission: lbfarmer.level.3
+    tax-rate: 0.05

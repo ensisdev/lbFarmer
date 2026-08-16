@@ -1,0 +1,22 @@
+default-price: 1.0
+prices:
+  wheat: 2.0
+  carrot: 2.5
+  potato: 2.5
+  beetroot: 3.0
+  nether_wart: 4.0
+  apple: 5.0
+  bread: 6.0
+  rotten_flesh: 1.0
+  bone: 2.0
+  gunpowder: 3.0
+  string: 2.0
+  feather: 2.0
+  leather: 3.0
+  egg: 1.5
+  sugar_cane: 2.0
+  melon_slice: 1.5
+  pumpkin: 3.0
+  cocoa_beans: 4.0
+  sweet_berries: 3.0
+  golden_carrot: 12.0

@@ -1,0 +1,33 @@
+title: '<purple>Buy Farmer</purple>'
+rows: 3
+layout:
+  - '#########'
+  - '#C#I#N#X#'
+  - '#########'
+items:
+  '#':
+    material: GRAY_STAINED_GLASS_PANE
+    name: ' '
+    action: none
+  'I':
+    material: HAY_BLOCK
+    name: '<gold>New Farmer</gold>'
+    lore:
+      - '<gray>Price: <white>{price}</white></gray>'
+      - '<gray>Region: <white>{region}</white></gray>'
+      - '<gray>Placed at your current location.</gray>'
+    action: none
+  'C':
+    material: LIME_WOOL
+    name: '<green>Confirm purchase</green>'
+    lore:
+      - '<gray>Charges <white>{price}</white> and creates the farmer.</gray>'
+    action: confirm
+  'N':
+    material: RED_WOOL
+    name: '<red>Cancel</red>'
+    action: cancel
+  'X':
+    material: BARRIER
+    name: '<red>Close</red>'
+    action: close
