@@ -23,9 +23,9 @@ public final class HookManager implements AutoCloseable {
         if (registration == null || registration.getProvider() == null) throw new IllegalStateException("Vault is installed but no Economy provider is registered. Install and configure a Vault-compatible economy plugin.");
         economy = new VaultEconomyHook(registration.getProvider());
         if (!economy.isAvailable()) plugin.getLogger().warning("The Vault economy provider ("+registration.getProvider().getName()+") is not enabled yet; it is loading after this plugin, so economy operations will work once it finishes starting.");
-        region = selectRegion(); skyblock = firstAvailable(List.of(new SuperiorSkyblockHook(), new BentoBoxHook(), new AskyblockHook()));
+        region = selectRegion(); skyblock = firstAvailable(List.of(new SuperiorSkyblockHook(), new BentoBoxHook(), new IridiumSkyblockHook(), new AskyblockHook()));
         customItems = firstAvailable(List.of(new ItemsAdderHook(), new OraxenHook()));
-        HologramHook candidate = new DecentHologramsHook(); holograms = candidate.isAvailable() ? candidate : null;
+        holograms = new TextDisplayHook();
         plugin.getLogger().info("Hook economy: Vault/"+registration.getProvider().getName());
         log("region", region == null ? null : region.providerName()); log("skyblock", skyblock == null ? null : skyblock.providerName());
         log("custom-items", customItems == null ? null : customItems.providerName()); log("holograms", holograms == null ? null : holograms.providerName());

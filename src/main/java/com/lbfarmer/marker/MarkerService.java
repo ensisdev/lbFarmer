@@ -14,9 +14,9 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
 /**
- * Shows a farmer marker above its position through the optional hologram
- * provider (e.g. DecentHolograms). When no provider is installed the marker
- * is silently skipped.
+ * Shows a farmer marker above its position through the hologram provider
+ * (Paper's built-in TextDisplay). The marker is created when a farmer is
+ * bought and refreshed when it levels up or is otherwise changed.
  */
 public final class MarkerService implements AutoCloseable {
     private final HologramHook holograms; private final SchedulerAdapter scheduler;
