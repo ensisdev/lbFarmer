@@ -1,0 +1,41 @@
+title: '<gradient:#b8860b:#ffd700>Production</gradient> <dark_gray>·</dark_gray> <gray>{farmerName}</gray>'
+rows: 3
+layout:
+  - '         '
+  - ' M H D W '
+  - 'B       X'
+items:
+  'M':
+    material: CLOCK
+    name: '<yellow>PER MINUTE</yellow>'
+    lore:
+      - '<white><bold>{perMinute}</bold></white> <gray>items/min</gray>'
+      - '<gray>Extrapolated from the last hour.</gray>'
+  'H':
+    material: REPEATER
+    name: '<gold>PER HOUR</gold>'
+    lore:
+      - '<white><bold>{perHour}</bold></white> <gray>items/hour</gray>'
+      - '<gray>Extrapolated from the last hour.</gray>'
+  'D':
+    material: SUNFLOWER
+    name: '<aqua>PER DAY</aqua>'
+    lore:
+      - '<white><bold>{perDay}</bold></white> <gray>items/day</gray>'
+      - '<gray>Extrapolated from the last hour.</gray>'
+  'W':
+    material: HOPPER
+    name: '<green>COLLECTED</green>'
+    lore:
+      - '<white><bold>{windowTotal}</bold></white> <gray>items</gray>'
+      - '<gray>Everything gathered in the last 60 minutes.</gray>'
+  'B':
+    material: ARROW
+    name: '<yellow>Back</yellow>'
+    lore:
+      - '<gray>Return to the farmer menu.</gray>'
+    action: back
+  'X':
+    material: BARRIER
+    name: '<red>Close</red>'
+    action: close

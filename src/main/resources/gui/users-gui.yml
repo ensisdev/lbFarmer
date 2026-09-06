@@ -28,3 +28,21 @@ items:
     material: BARRIER
     name: '<red>Close</red>'
     action: close
+  member:
+    material: PLAYER_HEAD
+    name: '<white>%player%</white>'
+    lore:
+      - '<gray>Role <white>%role%</white></gray>'
+      - ''
+      - '<gray>Left-click <green>Promote</green></gray>'
+      - '<gray>Right-click <yellow>Demote</yellow></gray>'
+      - '<gray>Shift right-click <red>Kick</red></gray>'
+    actions:
+      LEFT: promote
+      RIGHT: demote
+      SHIFT_RIGHT: kick
+  none:
+    material: BARRIER
+    name: '<red>No members</red>'
+    lore:
+      - '<gray>There is nobody to show here yet.</gray>'

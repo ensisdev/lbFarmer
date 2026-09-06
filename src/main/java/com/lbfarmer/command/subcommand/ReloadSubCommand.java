@@ -16,7 +16,7 @@ public class ReloadSubCommand implements SubCommand {
             return true;
         }
         try {
-            LbFarmerPlugin.getInstance().configs().reload();
+            LbFarmerPlugin.getInstance().reloadAll();
             sender.sendMessage(MessageUtil.prefixed(LbFarmerPlugin.getInstance().configs().lang().get("general.reloaded"), Map.of()));
         } catch (IllegalStateException ex) {
             sender.sendMessage(MessageUtil.prefixed("<red>Reload failed: " + ex.getMessage() + "</red>", Map.of()));

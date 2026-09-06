@@ -1,0 +1,32 @@
+title: '<purple>Relocate Farmer</purple>'
+rows: 3
+layout:
+  - '#########'
+  - '#C#I#N#X#'
+  - '#########'
+items:
+  '#':
+    material: GRAY_STAINED_GLASS_PANE
+    name: ' '
+    action: none
+  'I':
+    material: COMPASS
+    name: '<gold>{farmerName}</gold>'
+    lore:
+      - '<gray>Target region: <white>{region}</white></gray>'
+      - '<gray>Target position: <white>{x}, {y}, {z}</white></gray>'
+    action: none
+  'C':
+    material: LIME_WOOL
+    name: '<green>Confirm relocation</green>'
+    lore:
+      - '<gray>Moves <white>{farmerName}</white> to your current location.</gray>'
+    action: confirm
+  'N':
+    material: RED_WOOL
+    name: '<red>Cancel</red>'
+    action: cancel
+  'X':
+    material: BARRIER
+    name: '<red>Close</red>'
+    action: close

@@ -1,0 +1,58 @@
+gold-nugget-to-ingot:
+  item:
+    material: GOLD_INGOT
+    model-data: 0
+    display-name: "<gold><b>Gold Ingot"
+    lore:
+      - "<gray>Convert all nuggets into ingots."
+      - ""
+      - "<dark_gray>▪ <gray>Money: <gold>$1,000"
+      - "<dark_gray>▪ <gray>Material: <yellow>9x Gold Nugget"
+      - ""
+      - "<dark_gray>▪ <gray>Product: <gold>1x Gold Ingot"
+      - ""
+      - "<dark_gray>▶ <yellow>Left-Click <gray>1x <dark_gray>▶ <gold>Shift-Click <gray>ALL"
+  slot: 0
+  conversion-type: BOTH
+  requirements:
+    price: 1000.0
+    static-price: false
+    products:
+      - 9:GOLD_NUGGET
+    placeholders: {}
+  converts-to:
+    player-commands: []
+    console-commands: []
+    products:
+      - 1:GOLD_INGOT
+    messages:
+      - "<green>Converted Gold Nuggets into Gold Ingots."
+    money: 0.0
+  cooldown: 30
+iron-ingot-to-block:
+  item:
+    material: IRON_BLOCK
+    model-data: 0
+    display-name: "<white><b>Iron Block"
+    lore:
+      - "<gray>Convert iron ingots into iron blocks."
+      - ""
+      - "<dark_gray>▪ <gray>Material: <white>9x Iron Ingot"
+      - ""
+      - "<dark_gray>▪ <gray>Product: <white>1x Iron Block"
+      - ""
+      - "<dark_gray>▶ <gold>Click <gray>ALL"
+  slot: 1
+  conversion-type: ALL
+  requirements:
+    price: 0.0
+    products:
+      - 9:IRON_INGOT
+  converts-to:
+    player-commands: []
+    console-commands: []
+    products:
+      - 1:IRON_BLOCK
+    messages: []
+    money: 0.0
+  cooldown: 30

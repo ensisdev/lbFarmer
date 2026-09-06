@@ -5,8 +5,11 @@ package com.lbfarmer.storage;
  */
 public class SchemaVersion {
 
+    /** The oldest schema version this build can still read. */
+    public static final int INITIAL = 1;
+
     /** The current schema version shipped with this build. */
-    public static final int CURRENT = 1;
+    public static final int CURRENT = 3;
 
     private int version;
 

@@ -1,0 +1,6 @@
+enabled: false
+interval-seconds: 60
+unit-price: 0.001
+tax: 0.1
+sellable-by-default: true
+permission-required: true

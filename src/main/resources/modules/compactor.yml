@@ -1,0 +1,35 @@
+enabled: false
+interval-seconds: 15
+recipes:
+  - input: WHEAT
+    input-amount: 9
+    output: HAY_BLOCK
+    output-amount: 1
+  - input: COAL
+    input-amount: 9
+    output: COAL_BLOCK
+    output-amount: 1
+  - input: IRON_INGOT
+    input-amount: 9
+    output: IRON_BLOCK
+    output-amount: 1
+  - input: GOLD_INGOT
+    input-amount: 9
+    output: GOLD_BLOCK
+    output-amount: 1
+  - input: COPPER_INGOT
+    input-amount: 9
+    output: COPPER_BLOCK
+    output-amount: 1
+  - input: REDSTONE
+    input-amount: 9
+    output: REDSTONE_BLOCK
+    output-amount: 1
+  - input: DIAMOND
+    input-amount: 9
+    output: DIAMOND_BLOCK
+    output-amount: 1
+  - input: EMERALD
+    input-amount: 9
+    output: EMERALD_BLOCK
+    output-amount: 1

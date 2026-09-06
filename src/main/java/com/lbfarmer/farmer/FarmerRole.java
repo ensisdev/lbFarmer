@@ -7,6 +7,9 @@ public enum FarmerRole {
     private final int weight;
     FarmerRole(int weight) { this.weight = weight; }
 
+    /** Numeric privilege level; higher means more privileged. */
+    public int weight() { return weight; }
+
     /** Returns whether this role includes the requested role's permissions. */
     public boolean includes(FarmerRole required) {
         return required != null && weight >= required.weight;

@@ -5,23 +5,37 @@ api-version: '1.21'
 author: EnesCeylan
 folia-supported: true
 
-depend:
-  - Vault
-
 softdepend:
+  - Vault
   - WorldGuard
   - Towny
   - GriefPrevention
+  - GriefDefender
+  - ProtectionStones
+  - UltimateClaims
   - Lands
   - SuperiorSkyblock2
   - BentoBox
+  - FabledSkyBlock
+  - DeluxeSkyblock
   - ASkyBlock
   - ASkyblock
   - IridiumSkyblock
   - IridiumSkyBlock
   - PlaceholderAPI
+  - LuckPerms
   - ItemsAdder
   - Oraxen
+  - PlayerPoints
+  - ShopGUIPlus
+  - EconomyShopGUI
+  - EconomyShopGUI-Premium
+  - ExcellentShop
+  - RoseStacker
+  - WildStacker
+  - Citizens
+  - FancyNpcs
+  - ZNPCsPlus
 
 commands:
   lbfarmer:
@@ -42,6 +56,33 @@ permissions:
     children:
       lbfarmer.use: true
       lbfarmer.reload: true
+      lbfarmer.admin.gui: true
+      lbfarmer.admin.give: true
+      lbfarmer.admin.remove: true
+      lbfarmer.admin.stats: true
+      lbfarmer.admin.voucher: true
+      lbfarmer.admin.egg: true
+  lbfarmer.admin.gui:
+    description: Allows opening the admin farmer console GUI.
+    default: op
+  lbfarmer.admin.give:
+    description: Allows granting free farmers to players.
+    default: op
+  lbfarmer.admin.remove:
+    description: Allows removing any player's farmers.
+    default: op
+  lbfarmer.admin.stats:
+    description: Allows viewing plugin-wide farmer statistics.
+    default: op
+  lbfarmer.admin.voucher:
+    description: Allows giving farmer vouchers to players.
+    default: op
+  lbfarmer.admin.egg:
+    description: Allows giving farmer eggs to players.
+    default: op
+  lbfarmer.bypass:
+    description: Allows opening any farmer menu (NPC clicks, admin inspection).
+    default: op
   lbfarmer.reload:
     description: Allows reloading the plugin configuration.
     default: op
@@ -54,3 +95,51 @@ permissions:
   lbfarmer.module.spawnerkiller:
     description: Allows enabling the SpawnerKiller module.
     default: true
+  lbfarmer.module.autodeposit:
+    description: Allows enabling the AutoDeposit module.
+    default: true
+  lbfarmer.module.compactor:
+    description: Allows enabling the Compactor module.
+    default: true
+  lbfarmer.module.magnet:
+    description: Allows enabling the Magnet module.
+    default: true
+  lbfarmer.module.xpcollector:
+    description: Allows enabling the XP Collector module.
+    default: true
+  lbfarmer.module.production:
+    description: Allows using the Production module.
+    default: true
+  lbfarmer.top:
+    description: Allows viewing the farmer leaderboard.
+    default: true
+  lbfarmer.sell:
+    description: Allows selling farmer stock via /lbf sell.
+    default: true
+  lbfarmer.role.promote:
+    description: Allows promoting farmer members.
+    default: true
+  lbfarmer.role.demote:
+    description: Allows demoting farmer members.
+    default: true
+  lbfarmer.role.kick:
+    description: Allows removing members from a farmer.
+    default: true
+  lbfarmer.role.invite:
+    description: Allows inviting players to your farmer.
+    default: true
+  lbfarmer.sellxp:
+    description: Allows selling stored XP via /lbf sellxp.
+    default: true
+  lbfarmer.return:
+    description: Allows returning a farmer for a partial refund.
+    default: true
+  lbfarmer.appearance:
+    description: Allows editing farmer appearance.
+    default: true
+  lbfarmer.taxdiscount.100:
+    description: Example tax discount permission (use any percent).
+    default: false
+  lbfarmer.upgradediscount.50:
+    description: Example upgrade discount permission (use any percent).
+    default: false

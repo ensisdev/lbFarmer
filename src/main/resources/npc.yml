@@ -1,0 +1,14 @@
+name: "&b&lFarmer"
+use-name: false
+default-type: VILLAGER
+default-baby: false
+default-villager-profession: FARMER
+default-glowing: false
+default-glowing-color: "BLUE"
+skin-texture: ""
+skin-signature: ""
+skin-name: ""
+permission-skins: {}
+scale: 1.0
+entity-specific-scales:
+  VILLAGER: 1.0

@@ -1,2 +1,13 @@
 enabled: false
 interval-seconds: 20
+status: true
+default-status: false
+permission-required: true
+only-spawner-mobs: true
+mobs:
+  - SHEEP
+  - COW
+  - IRON_GOLEM
+  - ZOMBIE
+  - SKELETON
+  - SPIDER

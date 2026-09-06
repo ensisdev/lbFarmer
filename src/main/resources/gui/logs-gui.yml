@@ -1,0 +1,14 @@
+title: "&8Farmer Logs"
+rows: 5
+layout:
+  - "XXXXXXXXX"
+  - "X       X"
+  - "X       X"
+  - "X       X"
+  - "BPBXXXNXQ"
+items:
+  X: {material: BLACK_STAINED_GLASS_PANE, name: " ", lore: []}
+  B: {material: ARROW, name: "&eBack", lore: [], action: "back"}
+  P: {material: ARROW, name: "&ePrevious", lore: [], action: "prev-page"}
+  N: {material: ARROW, name: "&eNext", lore: [], action: "next-page"}
+  Q: {material: BARRIER, name: "&cClose", lore: [], action: "close"}

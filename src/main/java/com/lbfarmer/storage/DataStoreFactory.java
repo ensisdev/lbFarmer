@@ -9,9 +9,12 @@ public final class DataStoreFactory {
     private DataStoreFactory(){}
 
     public static DataStore create(JavaPlugin plugin,MainConfig config,LevelsConfig levels){
-        DataStore store=config.storageType().equals("mysql")
-                ?new MySQLDataStore(levels,config)
-                :new YamlDataStore(plugin,levels);
+        String type=config.storageType();
+        DataStore store=switch(type){
+            case "mysql"->new MySQLDataStore(levels,config);
+            case "sqlite"->new SqliteDataStore(plugin,levels);
+            default->new YamlDataStore(plugin,levels);
+        };
         store.init();
         return store;
     }

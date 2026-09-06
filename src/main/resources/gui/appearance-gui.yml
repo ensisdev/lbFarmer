@@ -1,0 +1,16 @@
+title: "&8Appearance"
+rows: 4
+layout:
+  - "XXXXXXXXX"
+  - "XETPGCX X"
+  - "X       X"
+  - "BXXXXXXXQ"
+items:
+  X: {material: BLACK_STAINED_GLASS_PANE, name: " ", lore: []}
+  E: {material: VILLAGER_SPAWN_EGG, name: "&eEntity Type", lore: ["&7Click to cycle"], action: "appearance-entity"}
+  T: {material: NAME_TAG, name: "&eToggle Baby", lore: [], action: "appearance-baby"}
+  P: {material: EMERALD, name: "&eProfession", lore: [], action: "appearance-profession"}
+  G: {material: GLOW_INK_SAC, name: "&eGlow", lore: [], action: "appearance-glow"}
+  C: {material: CYAN_DYE, name: "&eGlow Color", lore: [], action: "appearance-glow-color"}
+  B: {material: ARROW, name: "&eBack", lore: [], action: "back"}
+  Q: {material: BARRIER, name: "&cClose", lore: [], action: "close"}

@@ -13,7 +13,7 @@ abstract class ReflectiveSkyblockHook implements SkyblockHook {
     @Override public boolean isAvailable() { return Bukkit.getPluginManager().isPluginEnabled(pluginName()) && ReflectiveAccess.type(apiClass()).isPresent(); }
     @Override public Optional<String> islandId(Location location) {
         if (location == null || !isAvailable()) return Optional.empty();
-        return findIsland(location).flatMap(i -> ReflectiveAccess.callAny(i, new String[]{"getUniqueId", "getUniqueID", "getIslandId", "getName"})).map(String::valueOf);
+        return findIsland(location).flatMap(i -> ReflectiveAccess.callAny(i, new String[]{"getUniqueId", "getUniqueID", "getIslandId", "getIslandUUID", "getName"})).map(String::valueOf);
     }
     @Override public boolean isOwner(UUID playerId, Location location) {
         if (playerId == null) return false;

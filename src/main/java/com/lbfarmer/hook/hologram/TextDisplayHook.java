@@ -25,9 +25,12 @@ public final class TextDisplayHook implements HologramHook {
     private static final double BASE_OFFSET = 1.0D;
 
     private final Map<String, Marker> markers = new ConcurrentHashMap<>();
+    private volatile com.lbfarmer.config.HologramConfig config;
 
     @Override public String providerName() { return "TextDisplay"; }
     @Override public boolean isAvailable() { return true; }
+
+    public void applyConfig(com.lbfarmer.config.HologramConfig config) { this.config = config; }
 
     @Override public boolean create(String id, Location location, List<String> lines) {
         if (id == null || location == null || location.getWorld() == null || lines == null || lines.isEmpty()) return false;
@@ -83,8 +86,28 @@ public final class TextDisplayHook implements HologramHook {
 
     private void configure(TextDisplay display, String raw) {
         display.setText(serialize(raw));
-        display.setBillboard(Display.Billboard.CENTER);
-        display.setTextOpacity((byte) 210);
+        com.lbfarmer.config.HologramConfig cfg = config;
+        Display.Billboard billboard = Display.Billboard.CENTER;
+        int opacity = 210;
+        if (cfg != null) {
+            try { billboard = Display.Billboard.valueOf(cfg.billboard()); } catch (IllegalArgumentException ignored) { }
+            opacity = cfg.opacity();
+            try {
+                double[] scale = cfg.scale();
+                display.setTransformation(new org.bukkit.util.Transformation(
+                        new org.joml.Vector3f((float) cfg.translation()[0], (float) cfg.translation()[1], (float) cfg.translation()[2]),
+                        new org.joml.Quaternionf(),
+                        new org.joml.Vector3f((float) scale[0], (float) scale[1], (float) scale[2]),
+                        new org.joml.Quaternionf()));
+            } catch (Exception ignored) { }
+            try { display.setBrightness(new Display.Brightness(cfg.brightness(), cfg.brightness())); } catch (Exception ignored) { }
+            try { display.setViewRange(cfg.viewRange() / 64.0f); } catch (Exception ignored) { }
+            display.setSeeThrough(cfg.seeThrough());
+            display.setShadowed(cfg.shadow());
+            try { display.setBackgroundColor(org.bukkit.Color.fromARGB(cfg.background())); } catch (Exception ignored) { }
+        }
+        display.setBillboard(billboard);
+        display.setTextOpacity((byte) opacity);
         display.setGravity(false);
         display.setPersistent(false);
         display.setInvulnerable(true);

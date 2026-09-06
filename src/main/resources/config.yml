@@ -1,9 +1,11 @@
 language: en
+config-version: "1.0.0"
 debug: false
 autosave-interval-seconds: 300
 command-cooldown-seconds: 2
 
 data:
+  # Storage type: yaml, sqlite, mysql. SQLite needs no setup; MySQL driver is shaded.
   storage-type: yaml
   mysql:
     host: localhost
@@ -16,6 +18,42 @@ farmer:
   purchase-price: 1000.0
   collect-radius: 5
   tick-interval-ticks: 20
+  return-percent: 75.0
+  collect-player-drops: true
+
+farm-manager:
+  disable-growing-if-stock-is-full: true
+  remove-remaining-drops-from-ground: true
+  remove-drops-if-stock-is-full: true
+  drop-items-to-ground-if-not-enabled-or-full: false
+
+xp-collector:
+  unit-price: 0.001
+  tax: 0.1
+  sellable-by-default: true
+
+log-cleaner:
+  enabled: true
+  clean-old-logs-after: 50
+  logs-to-clean: 25
+
+cooldowns:
+  move-cooldown: 180
+  sell-all-cooldown: 120
+  sell-xp-cooldown: 120
+  change-glowing-cooldown: 120
+  change-entity-cooldown: 120
+  change-profession-cooldown: 120
+  return-cooldown: 120
+
+sounds:
+  on-cooldown: BLOCK_ANVIL_LAND
+  try-again: BLOCK_NOTE_BLOCK_PLING
+  blacklisted-world: BLOCK_ANVIL_BREAK
+
+debug: false
+debug-categories:
+  - NONE
 
 limits:
   player: 3
@@ -27,13 +65,37 @@ worlds:
 
 hooks:
   auto-detect: true
-  # Region provider: auto, worldguard, towny, or griefprevention.
+  # Region provider: auto, worldguard, towny, griefprevention, lands, protectionstones, griefdefender, ultimateclaims.
   provider: auto
+  # Money hook: auto, vault, playerpoints.
+  money: auto
+  # Price source: default, shopguiplus, economyshopgui, excellentshop.
+  price-source: default
+  # Interaction hook: auto, none, citizens, fancy, znpcs.
+  # auto picks the first available NPC provider, none disables world entities.
+  interaction: auto
+
+voucher:
+  # When enabled, right-clicking a farmer voucher places a farmer where the player stands.
+  enabled: true
+  # Material used for voucher items.
+  material: PAPER
+
+egg:
+  # When enabled, throwing a tagged farmer egg hatches a farmer where it lands.
+  enabled: true
 
 economy:
   # When enabled, a fraction of every sale is paid to the tax account.
   tax-enabled: false
   tax-account: ''
+  # When enabled, lbfarmer.sellmultiplier.<percent> permissions scale sale prices.
+  sell-multiplier-enabled: false
+
+permissions:
+  # When enabled, the farmer owner needs lbfarmer.item.<material> (or .*) per collected item.
+  item-permission-enabled: false
+  item-permission: 'lbfarmer.item.'
 
 notifications:
   chat: true

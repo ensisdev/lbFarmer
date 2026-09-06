@@ -1,9 +1,10 @@
 title: '<purple>Manage Farmer</purple>'
-rows: 3
+rows: 4
 layout:
   - '#########'
-  - '#U#T#D#B#'
-  - '####X####'
+  - '#U#T#R#A#'
+  - '#D##X##B#'
+  - '##G#L##V#'
 items:
   '#':
     material: GRAY_STAINED_GLASS_PANE
@@ -22,6 +23,40 @@ items:
     material: LEVER
     name: '<yellow>Collecting: {collecting}</yellow>'
     action: toggle
+  'R':
+    material: NAME_TAG
+    name: '<aqua>Rename farmer</aqua>'
+    lore:
+      - '<gray>Function: <white>Change the farmer display name.</white></gray>'
+      - '<gray>Requirement: <white>Type the new name in chat within 30 seconds.</white></gray>'
+      - '<yellow>Click to start the chat rename prompt.</yellow>'
+    action: rename
+  'L':
+    material: COMPASS
+    name: '<gold>Relocate farmer</gold>'
+    lore:
+      - '<gray>Function: <white>Move the farmer to your current position.</white></gray>'
+      - '<gray>Requirement: <white>Build permission here and region farmer limits.</white></gray>'
+      - '<yellow>Click to review and confirm the relocation.</yellow>'
+    action: relocate
+  'A':
+    material: ARMOR_STAND
+    name: '<aqua>Appearance</aqua>'
+    lore:
+      - '<gray>Entity, baby, profession and glow.</gray>'
+    action: appearance
+  'G':
+    material: GOLD_INGOT
+    name: '<gold>Product levels</gold>'
+    lore:
+      - '<gray>Upgrade per-product capacity and prices.</gray>'
+    action: products
+  'V':
+    material: CRAFTING_TABLE
+    name: '<yellow>Conversions</yellow>'
+    lore:
+      - '<gray>Convert stored stock into new products.</gray>'
+    action: conversions
   'D':
     material: TNT
     name: '<red>Delete farmer</red>'

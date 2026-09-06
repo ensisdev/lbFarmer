@@ -1,2 +1,31 @@
 enabled: false
 interval-seconds: 10
+status: true
+default-status: false
+permission-required: true
+required-piston: false
+extended-piston-check: false
+drop-item-if-stock-full: true
+piston-check-items:
+  - MELON
+  - MELON_STEM
+  - PUMPKIN
+  - PUMPKIN_STEM
+  - BAMBOO
+  - SUGAR_CANE
+  - BEETROOTS
+  - CARROTS
+  - POTATOES
+items:
+  - WHEAT
+  - COCOA
+  - CACTUS
+  - SUGAR_CANE
+  - NETHER_WART
+  - PUMPKIN
+  - BAMBOO
+  - SWEET_BERRIES
+  - BEETROOTS
+  - MELON
+  - CARROTS
+  - POTATOES

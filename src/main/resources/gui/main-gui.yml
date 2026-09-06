@@ -1,9 +1,11 @@
 title: '<gradient:#b75cff:#7040ff>Farmer - {owner}</gradient>'
-rows: 3
+rows: 5
 layout:
   - '#########'
   - '#S T C M#'
-  - '#U#####X#'
+  - '#U O H X#'
+  - '#L E P Q#'
+  - '#########'
 items:
   '#':
     material: GRAY_STAINED_GLASS_PANE
@@ -17,6 +19,8 @@ items:
       - '<gray>Stored: <white>{amount}/{capacity}</white></gray>'
       - '<gray>Fullness: <white>{fullness}%</white></gray>'
       - '<gray>Region: <white>{region}</white></gray>'
+      - '<gray>Earned: <white>{earned}</white></gray>'
+      - '<gray>Items sold: <white>{sold}</white></gray>'
     action: none
   'T':
     material: LEVER
@@ -42,7 +46,45 @@ items:
     lore:
       - '<gray>View and manage trusted players.</gray>'
     action: users
+  'O':
+    material: SUNFLOWER
+    name: '<gold>Modules</gold>'
+    lore:
+      - '<gray>Automation add-ons for this farmer.</gray>'
+    action: modules
+  'H':
+    material: BOOK
+    name: '<aqua>Earnings history</aqua>'
+    lore:
+      - '<gray>Lifetime earnings and sales volume.</gray>'
+      - '<yellow>Click to view this farmer''s history.</yellow>'
+    action: stats
+  'P':
+    material: COMPARATOR
+    name: '<aqua>Production</aqua>'
+    lore:
+      - '<gray>Collection rates per minute, hour and day.</gray>'
+      - '<yellow>Click to view this farmer''s rates.</yellow>'
+    action: production
   'X':
     material: BARRIER
     name: '<red>Close</red>'
     action: close
+  'L':
+    material: WRITABLE_BOOK
+    name: '<yellow>Logs</yellow>'
+    lore:
+      - '<gray>Recent farmer activity.</gray>'
+    action: logs
+  'E':
+    material: EXPERIENCE_BOTTLE
+    name: '<green>Sell XP</green>'
+    lore:
+      - '<gray>Sell collected experience.</gray>'
+    action: sellxp
+  'Q':
+    material: OAK_SIGN
+    name: '<aqua>Permissions</aqua>'
+    lore:
+      - '<gray>Rank permission matrix.</gray>'
+    action: permissions

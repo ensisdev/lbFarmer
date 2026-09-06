@@ -1,0 +1,47 @@
+# Minimal editorial composition: small-caps section labels, bold primary values, muted metadata.
+title: '<gradient:#b8860b:#ffd700>Earnings</gradient> <dark_gray>·</dark_gray> <gray>{farmerName}</gray>'
+rows: 3
+layout:
+  - '         '
+  - ' O E V M '
+  - 'B       X'
+items:
+  'O':
+    material: PLAYER_HEAD
+    name: '<white>{owner}</white>'
+    lore:
+      - '<gray>Owner</gray>'
+      - '<gray>Level <white>{level}</white> <dark_gray>·</dark_gray> Storage <white>{amount}/{capacity}</white></gray>'
+    action: none
+  'E':
+    material: GOLD_INGOT
+    name: '<yellow>EARNINGS</yellow>'
+    lore:
+      - '<white><bold>{earned}</bold></white>'
+      - '<gray>Lifetime gross from all sales.</gray>'
+    action: none
+  'V':
+    material: WHEAT
+    name: '<aqua>VOLUME</aqua>'
+    lore:
+      - '<white><bold>{sold}</bold></white> <gray>items sold</gray>'
+      - '<gray>Every drop this farmer ever sold.</gray>'
+    action: none
+  'M':
+    material: CLOCK
+    name: '<gold>Next milestone</gold>'
+    lore:
+      - '<gray>Level <white>{level}</white> <dark_gray>→</dark_gray> <white>{nextLevel}</white></gray>'
+      - '<gray>Capacity <white>{capacity}</white> <dark_gray>→</dark_gray> <white>{nextCapacity}</white></gray>'
+      - '<gray>Upgrade cost: <white>{price}</white></gray>'
+    action: none
+  'B':
+    material: ARROW
+    name: '<yellow>Back</yellow>'
+    lore:
+      - '<gray>Return to the farmer menu.</gray>'
+    action: back
+  'X':
+    material: BARRIER
+    name: '<red>Close</red>'
+    action: close

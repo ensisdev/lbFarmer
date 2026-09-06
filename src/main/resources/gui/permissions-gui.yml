@@ -1,0 +1,12 @@
+title: "&8Permissions"
+rows: 5
+layout:
+  - "XXXXXXXXX"
+  - "X       X"
+  - "X       X"
+  - "X       X"
+  - "BBXXXXXQQ"
+items:
+  X: {material: BLACK_STAINED_GLASS_PANE, name: " ", lore: []}
+  B: {material: ARROW, name: "&eBack", lore: [], action: "back"}
+  Q: {material: BARRIER, name: "&cClose", lore: [], action: "close"}

@@ -21,7 +21,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
  * MySQL-backed {@link DataStore}. Farmers are persisted as {@link FarmerCodec}
  * YAML blobs in a single {@code LONGTEXT} column, keeping the format identical
  * to the file-backed store. Uses a small lazy connection pool; the MySQL JDBC
- * driver must be available on the server classpath.
+ * driver is shaded into the jar.
  */
 public final class MySQLDataStore implements DataStore {
     private static final String DRIVER="com.mysql.cj.jdbc.Driver";
@@ -39,8 +39,8 @@ public final class MySQLDataStore implements DataStore {
 
     @Override public void init(){
         if(initialized)return;
-        try{Class.forName(DRIVER);}catch(ClassNotFoundException e){
-            throw new IllegalStateException("MySQL JDBC driver not found. Add mysql-connector-j to the server or set storage-type: yaml.",e);
+        try{SqliteDataStore.loadDriver("com.lbfarmer.libs.mysql.cj.jdbc.Driver",DRIVER);}catch(ClassNotFoundException e){
+            throw new IllegalStateException("MySQL JDBC driver not found inside the jar. Set storage-type: yaml or sqlite.",e);
         }
         try(Connection c=open();Statement s=c.createStatement()){
             s.executeUpdate("CREATE TABLE IF NOT EXISTS lbfarmers (id VARCHAR(36) PRIMARY KEY, data LONGTEXT NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");

@@ -32,4 +32,21 @@ public final class ReflectiveAccess {
         }
         return Optional.empty();
     }
+
+    public static boolean hasClass(String name) { return type(name).isPresent(); }
+
+    public static Object call(Object target, String method, Class<?>[] types, Object... args) throws Exception {
+        if (target == null) throw new NoSuchMethodException(method);
+        Class<?> type = target instanceof Class<?> c ? c : target.getClass();
+        Method m = type.getMethod(method, types);
+        m.setAccessible(true);
+        return m.invoke(target instanceof Class<?> ? null : target, args);
+    }
+
+    public static Object callStatic(String className, String method, Class<?>[] types, Object... args) throws Exception {
+        Class<?> type = Class.forName(className, false, ReflectiveAccess.class.getClassLoader());
+        Method m = type.getMethod(method, types);
+        m.setAccessible(true);
+        return m.invoke(null, args);
+    }
 }

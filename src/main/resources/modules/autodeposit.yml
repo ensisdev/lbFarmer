@@ -1,0 +1,3 @@
+enabled: false
+interval-seconds: 10
+search-radius: 2

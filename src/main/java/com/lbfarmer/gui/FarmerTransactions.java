@@ -7,16 +7,21 @@ import com.lbfarmer.config.ItemConfig;
 import com.lbfarmer.farmer.*;
 import com.lbfarmer.gui.framework.ClickGuard;
 import com.lbfarmer.hook.economy.EconomyHook;
+import com.lbfarmer.hook.region.RegionHook;
+import com.lbfarmer.marker.MarkerService;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import java.util.*;
 
 /** Synchronous mutation boundary used by GUI actions. Caller must run on the player's scheduler. */
 public final class FarmerTransactions {
-    private final FarmerManager farmers; private final LevelsConfig levels; private final EconomyHook economy; private final ClickGuard guard; private final SellService sellService;
-    public FarmerTransactions(FarmerManager farmers,LevelsConfig levels,EconomyHook economy,ClickGuard guard,ItemConfig items,MainConfig main){
+    private final FarmerManager farmers; private final LevelsConfig levels; private final EconomyHook economy; private final ClickGuard guard; private final SellService sellService; private final RegionHook regions; private final MarkerService markers;
+    private volatile com.lbfarmer.npc.NpcService npcs;
+    public void setNpcService(com.lbfarmer.npc.NpcService npcs){this.npcs=npcs;}
+    public FarmerTransactions(FarmerManager farmers,LevelsConfig levels,EconomyHook economy,ClickGuard guard,ItemConfig items,MainConfig main,RegionHook regions,MarkerService markers){
         this.farmers=Objects.requireNonNull(farmers);this.levels=Objects.requireNonNull(levels);this.economy=Objects.requireNonNull(economy);this.guard=Objects.requireNonNull(guard);
-        this.sellService=new SellService(items,economy,main);
+        this.sellService=new SellService(items,economy,main);this.regions=regions;this.markers=Objects.requireNonNull(markers);
     }
     public BuyResult buy(Player player,String region,double price){
         String lock="buy";
@@ -55,6 +60,27 @@ public final class FarmerTransactions {
             Optional<SellService.Sale> sale=sellService.sellAll(player,current);
             return sale.map(s->Result.ok("Sold storage for "+String.format(Locale.US,"%.2f",s.net())+"."))
                     .orElseGet(()->Result.fail("No priced items are available to sell."));
+        }finally{guard.release(player.getUniqueId(),lock);}
+    }
+    /** Moves an owned farmer to the player's current position after re-validating owner, region and build permission. */
+    public Result relocate(Player player,Farmer farmer){
+        String lock="relocate:"+farmer.getId();
+        if(!guard.acquire(player.getUniqueId(),lock))return Result.fail("A relocation is already in progress.");
+        try{
+            Farmer current=farmers.getFarmer(farmer.getId());
+            if(current==null)return Result.fail("Farmer not found.");
+            if(!current.getOwnerId().equals(player.getUniqueId()))return Result.fail("You do not own this farmer.");
+            if(regions==null||!regions.isAvailable())return Result.fail("Region protection is required to relocate farmers.");
+            Location location=player.getLocation();
+            String region=regions.regionId(location).filter(value->value!=null&&!value.isBlank()).orElse(null);
+            if(region==null)return Result.fail("Stand inside a protected region to relocate the farmer.");
+            if(!regions.canBuild(player.getUniqueId(),location))return Result.fail("You need build permission here to relocate the farmer.");
+            markers.remove(current);
+            com.lbfarmer.npc.NpcService n=npcs;if(n!=null)n.remove(current);
+            farmers.relocateFarmer(current,location.getWorld().getUID(),location.getWorld().getName(),region,location.getX(),location.getY(),location.getZ());
+            markers.create(current);
+            if(n!=null)n.create(current);
+            return Result.ok("Farmer relocated to your position.");
         }finally{guard.release(player.getUniqueId(),lock);}
     }
     public record Result(boolean successful,String message){public static Result ok(String m){return new Result(true,m);}public static Result fail(String m){return new Result(false,m);}}

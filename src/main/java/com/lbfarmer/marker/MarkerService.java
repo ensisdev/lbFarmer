@@ -21,10 +21,13 @@ import java.util.concurrent.ConcurrentMap;
 public final class MarkerService implements AutoCloseable {
     private final HologramHook holograms; private final SchedulerAdapter scheduler;
     private final ConcurrentMap<UUID,Boolean> created=new ConcurrentHashMap<>();
+    private volatile com.lbfarmer.config.HologramConfig hologramConfig;
 
     public MarkerService(HologramHook holograms,SchedulerAdapter scheduler){
         this.holograms=holograms; this.scheduler=Objects.requireNonNull(scheduler);
     }
+
+    public void setHologramConfig(com.lbfarmer.config.HologramConfig config){this.hologramConfig=config;}
 
     public boolean available(){return holograms!=null;}
 
@@ -63,7 +66,8 @@ public final class MarkerService implements AutoCloseable {
 
     private Location locationOf(Farmer farmer){
         World world=Bukkit.getWorld(farmer.getWorldId());
-        return world==null?null:new Location(world,farmer.getX(),farmer.getY()+1.0,farmer.getZ());
+        double height=hologramConfig==null?1.0:hologramConfig.heightFor(farmer.getEntityType());
+        return world==null?null:new Location(world,farmer.getX(),farmer.getY()+height,farmer.getZ());
     }
 
     private String id(Farmer farmer){return "lbfarmer-"+farmer.getId();}
@@ -72,8 +76,20 @@ public final class MarkerService implements AutoCloseable {
         String level=String.valueOf(farmer.getLevel().level());
         String region=farmer.getRegionId().isBlank()?"-":farmer.getRegionId();
         String fullness=String.format(java.util.Locale.US,"%.0f%%",farmer.fullnessPercent());
+        String owner=name(farmer);
+        String displayName=farmer.getName().isBlank()?owner:farmer.getName();
+        com.lbfarmer.config.HologramConfig cfg=hologramConfig;
+        if(cfg!=null&&cfg.enabled()&&!cfg.content().isEmpty()){
+            List<String> out=new java.util.ArrayList<>();
+            for(String raw:cfg.content())
+                out.add(raw.replace("{level}",level).replace("{region}",region).replace("{fullness}",fullness)
+                        .replace("{owner}",owner).replace("{name}",displayName)
+                        .replace("{xp}",String.format(java.util.Locale.US,"%.0f",farmer.getStoredXp()))
+                        .replace("{entity}",farmer.getEntityType()));
+            return out;
+        }
         return List.of(
-            "&eLv. "+level+" &f"+name(farmer),
+            "&eLv. "+level+" &f"+displayName,
             "&7Region: &f"+region,
             "&7Storage: &f"+fullness
         );

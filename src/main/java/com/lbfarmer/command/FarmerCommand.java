@@ -1,11 +1,20 @@
 package com.lbfarmer.command;
 
 import com.lbfarmer.LbFarmerPlugin;
+import com.lbfarmer.command.subcommand.AdminSubCommand;
 import com.lbfarmer.command.subcommand.BuySubCommand;
+import com.lbfarmer.command.subcommand.EggSubCommand;
+import com.lbfarmer.command.subcommand.GiveSubCommand;
 import com.lbfarmer.command.subcommand.InfoSubCommand;
+import com.lbfarmer.command.subcommand.InviteSubCommand;
 import com.lbfarmer.command.subcommand.ManageSubCommand;
 import com.lbfarmer.command.subcommand.ReloadSubCommand;
+import com.lbfarmer.command.subcommand.RemoveSubCommand;
+import com.lbfarmer.command.subcommand.SellSubCommand;
+import com.lbfarmer.command.subcommand.StatsSubCommand;
 import com.lbfarmer.command.subcommand.SubCommand;
+import com.lbfarmer.command.subcommand.TopSubCommand;
+import com.lbfarmer.command.subcommand.VoucherSubCommand;
 import com.lbfarmer.util.MessageUtil;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -26,10 +35,24 @@ public class FarmerCommand implements CommandExecutor {
         register(new ManageSubCommand());
         register(new InfoSubCommand());
         register(new ReloadSubCommand());
+        register(new TopSubCommand());
+        register(new AdminSubCommand());
+        register(new GiveSubCommand());
+        register(new VoucherSubCommand());
+        register(new EggSubCommand());
+        register(new SellSubCommand());
+        register(new RemoveSubCommand());
+        register(new StatsSubCommand());
+        register(new InviteSubCommand());
     }
 
     private void register(SubCommand subcommand) {
         subcommands.put(subcommand.name(), subcommand);
+    }
+
+    /** Registers an additional subcommand (used for ported admin commands). */
+    public void registerExternal(SubCommand subcommand) {
+        register(subcommand);
     }
 
     /** Available subcommand names for tab completion. */

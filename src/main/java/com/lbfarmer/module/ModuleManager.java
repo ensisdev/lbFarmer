@@ -6,7 +6,6 @@ import com.lbfarmer.farmer.FarmerManager;
 import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.Objects;
 
 /** Registers modules and manages their per-farmer lifecycle. */
 public final class ModuleManager {
@@ -14,7 +13,7 @@ public final class ModuleManager {
 
     /** Registers a farmer module. */
     public void register(FarmerModule module){
-        Objects.requireNonNull(module,"module");
+        if(module==null)return;
         modules.put(module.getId(),module);
     }
 
@@ -35,6 +34,8 @@ public final class ModuleManager {
 
     /** Toggles a module for a farmer, invoking its lifecycle callbacks. */
     public void setEnabled(FarmerManager farmers,Farmer farmer,FarmerModule module,boolean enabled){
+        if(farmers==null||farmer==null||module==null)return;
+        if(farmer.hasModule(module.getId())==enabled)return;
         if(enabled){farmer.setModule(module.getId(),true);module.enable(farmer);}
         else{farmer.setModule(module.getId(),false);module.disable(farmer);}
         farmers.markDirty(farmer.getId());

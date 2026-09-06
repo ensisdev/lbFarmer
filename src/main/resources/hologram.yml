@@ -1,0 +1,26 @@
+enabled: true
+see-through-blocks: false
+shadow: true
+text-opacity: 210
+background-color: 1073741824
+brightness: 8
+view-range: 30
+height: 2.2
+scale: 1.0, 1.0, 1.0
+translation: 0.0, 0.0, 0.0
+billboard: CENTER
+text-alignment: CENTER
+content:
+  - "&eLv. {level} &f{owner}"
+  - "&7Region: &f{region}"
+  - "&7Storage: &f{fullness}"
+entity-specific-height:
+  VILLAGER: 2.1
+  ALLAY: 1.0
+  PIG: 1.0
+  SHEEP: 1.5
+  IRON_GOLEM: 2.9
+  CAT: 0.7
+  COW: 1.7
+  ZOMBIE: 2.0
+  SKELETON: 2.0

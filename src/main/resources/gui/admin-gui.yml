@@ -1,0 +1,32 @@
+title: '<dark_red>Farmer Console</dark_red> <dark_gray>·</dark_gray> <gray>Page {page}/{totalPages}</gray> <dark_gray>·</dark_gray> <yellow>{count}</yellow>'
+rows: 6
+layout:
+  - 'S        '
+  - '         '
+  - '         '
+  - '         '
+  - '         '
+  - 'X      PN'
+items:
+  'S':
+    material: NETHER_STAR
+    name: '<aqua>Farmer Console</aqua>'
+    lore:
+      - '<gray>Total farmers: <white>{count}</white></gray>'
+      - '<gray>Page <white>{page}</white>/<white>{totalPages}</white></gray>'
+      - ''
+      - '<yellow>Left-click a farmer: teleport</yellow>'
+      - '<yellow>Shift-right: delete (2 clicks)</yellow>'
+    action: none
+  'P':
+    material: SPECTRAL_ARROW
+    name: '<yellow>Previous page</yellow>'
+    action: prev
+  'N':
+    material: ARROW
+    name: '<yellow>Next page</yellow>'
+    action: next
+  'X':
+    material: BARRIER
+    name: '<red>Close</red>'
+    action: close

@@ -1,0 +1,30 @@
+title: '<gradient:#ffd700:#ff8c00>Top Farmers</gradient> <dark_gray>·</dark_gray> <yellow>{count}</yellow>'
+rows: 6
+layout:
+  - '#########'
+  - '#  EGD  #'
+  - '#       #'
+  - '#       #'
+  - '#       #'
+  - '####X####'
+items:
+  '#':
+    material: BLACK_STAINED_GLASS_PANE
+    name: ' '
+    action: none
+  'E':
+    material: EMERALD_BLOCK
+    name: '<dark_gray>#2 · Empty</dark_gray>'
+    action: none
+  'G':
+    material: GOLD_BLOCK
+    name: '<dark_gray>#1 · Empty</dark_gray>'
+    action: none
+  'D':
+    material: DIAMOND_BLOCK
+    name: '<dark_gray>#3 · Empty</dark_gray>'
+    action: none
+  'X':
+    material: BARRIER
+    name: '<red>Close</red>'
+    action: close
